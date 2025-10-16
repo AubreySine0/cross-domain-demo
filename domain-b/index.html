@@ -1,0 +1,102 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Domain B - Cross Domain Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0fff0; }
+        .demo-box { background: white; padding: 20px; border-radius: 8px; margin: 10px 0; }
+        .log { background: #f8f9fa; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .identity-box { background: #e8f5e8; padding: 15px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🌍 Domain B (domainb.local:3002)</h1>
+    
+    <div class="demo-box">
+        <h3>Received Identity</h3>
+        <div id="received-identity" class="identity-box">
+            <strong>AnonymousId:</strong> <span id="received-anonymous-id">None</span><br>
+            <strong>UserId:</strong> <span id="received-user-id">None</span><br>
+            <strong>Method:</strong> <span id="transfer-method">None</span>
+        </div>
+    </div>
+
+
+    <div class="section">
+        <h3>🌍 Domain B Identity</h3>
+        <p><strong>AnonymousId:</strong> <span id="domain-b-anonymous-id">domainB_abc123</span></p>
+        <p><strong>UserId:</strong> <span id="domain-b-user-id">userB_xyz789</span></p>
+    </div>
+
+
+    <div class="section">
+        <h3>📤 Send to Domain A (PostMessage)</h3>
+        <button onclick="openPostMessageDemoToA()">Open PostMessage Demo to Domain A</button>
+        <div id="iframe-container-a" style="display:none;">
+            <iframe 
+                id="domain-a-iframe" 
+                src="http://localhost:3001/iframe.html" 
+                style="width: 100%; height: 200px; border: 2px solid #dc3545; margin: 10px 0;">
+            </iframe>
+            <button onclick="sendPostMessageToA()">Send PostMessage to Domain A</button>
+        </div>
+    </div>
+    
+
+    <div id="logs" class="log" style="display:none;"></div>
+
+    <script src="app.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Domain B - Cross Domain Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0fff0; }
+        .demo-box { background: white; padding: 20px; border-radius: 8px; margin: 10px 0; border: 2px solid #28a745; }
+        button { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin: 5px 0; }
+        button:hover { background: #1e7e34; }
+        .log { background: #f8f9fa; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .identity-box { background: #e8f5e8; padding: 15px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🌍 Domain B (localhost:3002)</h1>
+    
+    <div class="demo-box">
+        <h3>📥 Received Identity (from Domain A)</h3>
+        <div id="received-identity" class="identity-box">
+            <strong>AnonymousId:</strong> <span id="received-anonymous-id">None</span><br>
+            <strong>UserId:</strong> <span id="received-user-id">None</span><br>
+            <strong>Method:</strong> <span id="transfer-method">None</span>
+        </div>
+    </div>
+
+    <div class="demo-box">
+        <h3>🆔 Domain B Identity</h3>
+        <div class="identity-box">
+            <strong>AnonymousId:</strong> <span id="domain-b-anonymous-id">Loading...</span><br>
+            <strong>UserId:</strong> <span id="domain-b-user-id">Loading...</span>
+        </div>
+    </div>
+
+    <div class="demo-box">
+        <h3>📤 Send to Domain A (Reverse Transfer)</h3>
+        <button onclick="openPostMessageDemoToA()">Open PostMessage Demo to Domain A</button>
+        <div id="iframe-container-a" style="display:none;">
+            <iframe 
+                id="domain-a-iframe" 
+                src="http://localhost:3001/iframe.html" 
+                style="width: 100%; height: 200px; border: 2px solid #dc3545; margin: 10px 0;">
+            </iframe>
+            <button onclick="sendPostMessageToA()">Send Domain B's AnonymousId to Domain A</button>
+        </div>
+    </div>
+
+    <div id="logs" class="log" style="display:none;"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

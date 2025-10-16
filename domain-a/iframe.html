@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Domain A iframe</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 10px; 
+            background: #fff0f0; 
+            margin: 0;
+        }
+        .status { 
+            padding: 10px; 
+            border-radius: 4px; 
+            margin: 5px 0; 
+        }
+        .received { 
+            background: #f8d7da; 
+            border: 1px solid #f5c6cb; 
+        }
+        .waiting {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <h4>🏠 Domain A iframe (Receive from Domain B)</h4>
+    <div id="status" class="status waiting">⏳ Waiting for message from Domain B...</div>
+    
+    <script>
+        console.log('Domain A iframe loaded and ready');
+        
+        window.addEventListener('message', (event) => {
+            console.log('📨 Domain A iframe received message:', event);
+            console.log('📍 From origin:', event.origin);
+            console.log('📦 Message data:', event.data);
+            
+            const statusEl = document.getElementById('status');
+            
+            // Check if message is from Domain B
+            if (event.origin === 'http://localhost:3002') {
+                if (event.data && event.data.type === 'ANONYMOUS_ID_TRANSFER') {
+                    // Clear any previous transfer data first
+                    const previousId = localStorage.getItem('received_from_domainb_anonymous_id');
+                    if (previousId) {
+                        console.log('🔄 Overwriting previous anonymousId from Domain B:', previousId);
+                    }
+                    
+                    // Store received identity in Domain A's localStorage
+                    localStorage.setItem('received_from_domainb_anonymous_id', event.data.anonymousId);
+                    localStorage.setItem('received_from_domainb_user_id', event.data.userId);
+                    localStorage.setItem('received_from_domainb_timestamp', event.data.timestamp);
+                    localStorage.setItem('received_from_domainb_method', 'PostMessage from Domain B');
+                    
+                    console.log('💾 Domain A stored identity from Domain B:', event.data.anonymousId);
+                    if (previousId && previousId !== event.data.anonymousId) {
+                        console.log('✅ Successfully overwritten with new anonymousId from Domain B');
+                    }
+                    
+                    statusEl.className = 'status received';
+                    statusEl.innerHTML = `
+                        <strong>✅ Successfully Received from Domain B!</strong><br>
+                        <strong>AnonymousId:</strong> ${event.data.anonymousId}<br>
+                        <strong>UserId:</strong> ${event.data.userId}<br>
+                        <strong>Received at:</strong> ${new Date(event.data.timestamp).toLocaleTimeString()}<br>
+                        <strong>💾 Stored in localStorage:</strong> ✅<br>
+                        <em>🎯 In real app: analytics.identify("${event.data.anonymousId}")</em>
+                    `;
+                    
+                    console.log('🎯 Domain A would call Segment: analytics.identify("' + event.data.anonymousId + '")');
+                } else {
+                    statusEl.innerHTML = '❓ Received message but wrong type: ' + JSON.stringify(event.data);
+                }
+            } else {
+                statusEl.innerHTML = '<div class="status">❌ Invalid origin: ' + event.origin + '</div>';
+                console.warn('⚠️ Message from invalid origin:', event.origin);
+            }
+        });
+        
+        // Let parent know iframe is ready
+        console.log('🔗 Domain A iframe ready for postMessage communication');
+    </script>
+</body>
+</html>
